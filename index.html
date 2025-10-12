@@ -1,53 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meet Garrit Ievers</title>
     <link rel="stylesheet" href="index.css">
 </head>
+
 <body>
     <!--ST10497519-Garrit Ievers-->
-<div class="container">
-    <img src="meet.jpeg" alt="Meet Me" style="width:100%;">
-        <div class="text-block"><h1>Garrit Ievers&copy;&trade;</h1></div>
-        <div class="centered-content">
-        <p>I am a student at Varsity College and i am studying IT.
-            <br> I want to further my studies into <em>CyberSecurity</em></p>
-        <p>I grew up playing cricket my entire life <nobr>aswell as gaming on my</nobr> <strong><abbr title="Personal Computer">pc</abbr>.</strong> 
-            <q>I enjoy going out and clubbing and seeing my friends.</q></p>
-            <h2>My favourite Drinks</h2>
-            <ul>
-                <li>Vanilla Ice Coffee</li>
-                <li>Mountain Dew</li>
-                <li>Iced Vanilla Berry Redbull</li>
-                <li>Ruby-Grapefruit Ice-Tea</li>
-                <li>Diet-Pepsi</li>
-                <li>Redbull Vodka</li>
-                <li>Zamalek</li>
-                <li>Amarula</li>
-                <li>Brandy and Coke</li>
-                <li>Cherry Beer</li>
-            </ul>
-        <div class="image">
-            <a href="Beer.jpg" download="Beer.jpg">
-                <img src="Sexy.jpg" alt="Meet Me Image" style="width:100%; cursor:pointer;">
-        </a>
+    <div class="container">
+        <img src="meet.jpeg" alt="Meet Me" style="width:100%;">
+        <header>
+            <div class="text-block">
+                <h1>Garrit Ievers&copy;&trade;</h1>
+            </div>
+        </header>
+        <main>
+            <div class="centered-content">
+                <p>I am a student at Varsity College and i am studying IT.
+                    <br> I want to further my studies into <em>CyberSecurity</em>
+                </p>
+                <p>I grew up playing cricket my entire life <nobr>aswell as gaming on my</nobr> <strong><abbr
+                            title="Personal Computer">pc</abbr>.</strong>
+                    <q>I enjoy going out and clubbing and seeing my friends.</q>
+                </p>
+                <h2>My favourite Drinks</h2>
+                <nav><!--Nav empty for now --></nav>
+                <ul>
+                    <li>Vanilla Ice Coffee</li>
+                    <li>Mountain Dew</li>
+                    <li>Iced Vanilla Berry Redbull</li>
+                    <li>Ruby-Grapefruit Ice-Tea</li>
+                    <li>Diet-Pepsi</li>
+                    <li>Redbull Vodka</li>
+                    <li>Zamalek</li>
+                    <li>Amarula</li>
+                    <li>Brandy and Coke</li>
+                    <li>Cherry Beer</li>
+                </ul>
 
-        <button onclick="location.href='#myform'" style="margin-top: 
+                <div class="image">
+                    <a href="Beer.jpg" download="Beer.jpg">
+                        <img src="Sexy.jpg" alt="Meet Me Image" style="width:100%; cursor:pointer;">
+                    </a>
+
+                    <button onclick="location.href='#myform'" style="margin-top: 
         16px; 
-        width: 100%;"
-        >Go to Form</button>"
-        </div>
+        width: 100%;">Go to Form</button>
+                </div>
+            </div>
+        </main>
     </div>
-</div>
-<iframe id="myform" src="https://docs.google.com/forms/d/e/1FAIpQLSdEnctKjWV8dYk4UZ6XUO5g5tkSw4Mut8mS9DuAtGgi36PfrQ/viewform?embedded=true"
-         width="1920" 
-         height="1231" 
-         frameborder="0" 
-         marginheight="0" 
-         marginwidth="0"
-         >Loading…
-        </iframe>"
+    <iframe id="myform"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSdEnctKjWV8dYk4UZ6XUO5g5tkSw4Mut8mS9DuAtGgi36PfrQ/viewform?embedded=true"
+        width="1920" height="1231" frameborder="0" marginheight="0" marginwidth="0">Loading…
+    </iframe>
+
+    <!-- Custom Contact Form -->
+    <form id="customForm" style="max-width:400px;margin:40px auto;">
+        <label for="name">Name (min 3 chars):</label>
+        <input type="text" id="name" name="name" required minlength="3">
+        <span id="nameError" style="color:red;" aria-live="polite"></span>
+        <br><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
+        <span id="emailError" style="color:red;" aria-live="polite"></span>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        document.getElementById('customForm').addEventListener('submit', function (event) {
+            let valid = true;
+
+            // Name validation
+            const name = document.getElementById('name');
+            const nameError = document.getElementById('nameError');
+            if (!name.value || name.value.length < 3) {
+                nameError.textContent = "Name must be at least 3 characters.";
+                valid = false;
+            } else {
+                nameError.textContent = "";
+            }
+
+            // Email validation
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!email.value.match(emailPattern)) {
+                emailError.textContent = "Please enter a valid email address.";
+                valid = false;
+            } else {
+                emailError.textContent = "";
+            }
+
+            if (!valid) {
+                event.preventDefault();
+            }
+        });
+    </script>
+    <footer>
+        <p>Contact me at: <a href="mailto:garritievers@mweb.co.za">garritievers@mweb.co.za</a></p>
+    </footer>
 </body>
+
 </html>
